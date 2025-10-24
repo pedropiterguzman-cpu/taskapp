@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Models\UserModel;
+
+class Signup extends BaseController
+{
+    public function index()
+    {
+        helper('form');
+        return view('signup/new');
+    }
+
+    public function create()
+    {
+        $userModel = new UserModel();
+
+        $name = $this->request->getPost('name');
+        $email = $this->request->getPost('email');
+        $password = $this->request->getPost('password');
+
+        if ($userModel->where('email', $email)->first()) {
+            return redirect()->back()->withInput()->with('warning', 'Email already exists');
+        }
+
+        $userModel->insert([
+            'name' => $name,
+            'email' => $email,
+            'password' => password_hash($password, PASSWORD_DEFAULT),
+        ]);
+
+        return redirect()->to('/signup/success')->with('success', 'Account created successfully');
+    }
+
+    public function success()
+    {
+        return view('signup/success');
+    }
+}
+

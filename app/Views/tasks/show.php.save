@@ -1,0 +1,31 @@
+<?= $this->extend('layouts/default') ?>
+
+<?= $this->section('title') ?>
+Task Detail
+<?= $this->endSection() ?>
+
+<?= $this->section('content') ?>
+
+<?php if (session()->getFlashdata('info')): ?>
+    <div style="color: green;">
+        <?= session()->getFlashdata('info') ?>
+    </div>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('warning')): ?>
+    <div style="color: red;">
+        <?= session()->getFlashdata('warning') ?>
+    </div>
+<?php endif; ?>
+
+<h1>Task Detail</h1>
+
+<p><strong>ID:</strong> <?= esc($task->id) ?></p>
+<p><strong>Description:</strong> <?= esc($task->description) ?></p>
+<p><strong>Created At:</strong> <?= esc($task->created_at ?? '-') ?></p>
+<p><strong>Updated At:</strong> <?= esc($task['updated_at'] ?? '-') ?></p>
+
+<a href="<?= site_url('/tasks') ?>">Back to tasks</a> |
+<a href="<?= site_url('/tasks/edit/' . $task['id']) ?>">Edit Task</a>
+
+<?= $this->endSection() ?>
